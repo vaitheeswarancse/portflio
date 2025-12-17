@@ -222,6 +222,38 @@
             transform: scale(1.1);
         }
 
+        /* ===== FORM VALIDATION STYLES ===== */
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .form-group small {
+            position: absolute;
+            bottom: -20px;
+            left: 5px;
+            color: #ef4444;
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .form-group.error small {
+            opacity: 1;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .form-group.success input,
+        .form-group.success textarea {
+            border-color: var(--secondary);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
         /* ===== HEADER ===== */
         header {
             position: fixed;
@@ -386,6 +418,13 @@
             position: relative;
             overflow: hidden;
             transform-style: preserve-3d;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 30px;
         }
 
         .profile-img::before {
@@ -746,7 +785,7 @@
             position: relative;
         }
 
-        /* ===== PROJECTS SECTION ===== */
+        /* ===== PROJECTS SECTION - EQUAL BOX SIZES ===== */
         .projects-section {
             position: relative;
             overflow: hidden;
@@ -792,6 +831,7 @@
             border-color: transparent;
         }
 
+        /* EQUAL HEIGHT PROJECT CARDS */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
@@ -806,6 +846,7 @@
             transition: var(--transition);
             background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
             height: 360px;
+            min-height: 360px;
             transform-style: preserve-3d;
             display: flex;
             flex-direction: column;
@@ -843,6 +884,7 @@
             font-size: 2.8rem;
             position: relative;
             overflow: hidden;
+            flex-shrink: 0;
         }
 
         .project-image::before {
@@ -871,9 +913,10 @@
 
         .project-content {
             padding: 20px;
-            flex-grow: 1;
+            flex: 1;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
         }
 
         .project-content h4 {
@@ -881,6 +924,7 @@
             margin-bottom: 10px;
             color: white;
             line-height: 1.3;
+            min-height: 3em;
         }
 
         .project-content p {
@@ -888,7 +932,11 @@
             margin-bottom: 15px;
             font-size: 0.9rem;
             line-height: 1.5;
-            flex-grow: 1;
+            flex: 1;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
         }
 
         .project-tech {
@@ -896,6 +944,7 @@
             flex-wrap: wrap;
             gap: 6px;
             margin-bottom: 15px;
+            min-height: 30px;
         }
 
         .project-tech span {
@@ -917,6 +966,7 @@
             display: flex;
             gap: 12px;
             margin-top: auto;
+            padding-top: 10px;
         }
 
         .project-link {
@@ -1185,7 +1235,7 @@
         .contact-form textarea {
             width: 100%;
             padding: 16px;
-            margin-bottom: 20px;
+            margin-bottom: 5px;
             background: rgba(255, 255, 255, 0.07);
             border: 2px solid rgba(255, 255, 255, 0.1);
             border-radius: 14px;
@@ -1615,13 +1665,13 @@
         </div>
     </header>
 
-    <!-- ===== HERO SECTION ===== -->
+    <!-- ===== HERO SECTION - UNIQUE CONTENT ===== -->
     <section class="hero" id="home">
         <div class="container">
             <div class="hero-content">
                 <div class="hero-text fade-in">
                     <h1>Hi, I'm <span>Vaitheeswaran G</span></h1>
-                    <p>Full Stack Developer crafting exceptional digital experiences with modern technologies, clean code, and innovative solutions that drive real impact.</p>
+                    <p>A passionate Full Stack Developer with expertise in modern web technologies. I specialize in building scalable applications with Python, JavaScript, and cloud technologies that deliver exceptional user experiences.</p>
                     <div class="hero-buttons">
                         <a href="#projects" class="btn"><i class="fas fa-rocket"></i> View Projects</a>
                         <a href="#resume" class="btn btn-resume"><i class="fas fa-file-download"></i> Download Resume</a>
@@ -1630,9 +1680,9 @@
                 </div>
                 <div class="hero-image fade-in">
                     <div class="profile-img">
-                       <img src="https://drive.google.com/thumbnail?id=1-hnqbcuwXWATS6esvfmlM1DzzI-Kr93x&sz=w1000" alt="Vaitheeswaran">
+                       <!-- Replace with your professional photo URL -->
+                       <img src="https://drive.google.com/thumbnail?id=1-hnqbcuwXWATS6esvfmlM1DzzI-Kr93x&sz=w1000" alt="Vaitheeswaran G - Full Stack Developer">
                     </div>
-
                     <div class="floating-element floating-1">
                         <i class="fas fa-trophy"></i>
                     </div>
@@ -1644,42 +1694,40 @@
         </div>
     </section>
 
-    <!-- ===== ABOUT SECTION ===== -->
+    <!-- ===== ABOUT SECTION - UNIQUE CONTENT ===== -->
     <section id="about">
-    <div class="container">
-        <div class="section-header">
-            <h2>About Me</h2>
-            <p>Passionate developer dedicated to creating innovative solutions that make a difference</p>
-        </div>
-
-        <div class="about-content">
-            
-            <div class="about-image fade-in">
-                <img src="https://drive.google.com/thumbnail?id=1wyi3zMw2PdAPkO5bx0saCQDxH5xDjOL-&sz=w1000" alt="Vaitheeswaran">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Me</h2>
+                <p>Get to know more about my journey and expertise</p>
             </div>
 
-            <div class="about-text fade-in">
-                <h3>Full Stack Developer & Problem Solver</h3>
-                <p>
-                    I'm a passionate <span class="highlight-text">Full Stack Developer</span>
-                    with expertise in building modern, scalable web applications.
-                </p>
-                <p>
-                    with hands-on experience in building responsive and scalable web applications using HTML, CSS, JavaScript, Python, Django, and Flask. I have a strong understanding of both frontend and backend development, with a focus on clean code, performance, and user experience. I enjoy solving real-world problems, developing end-to-end solutions, and continuously learning new technologies to improve my skills.
-                </p>
-                <p>
-                    When I'm not coding, you'll find me exploring new technologies
-                    and contributing to open-source projects.
-                </p>
-                <div style="margin-top: 25px;">
-                    <a href="#contact" class="btn">
-                        <i class="fas fa-handshake"></i> Let's Collaborate
-                    </a>
+            <div class="about-content">
+                <div class="about-image fade-in">
+                    <!-- Replace with your professional photo URL -->
+                    <img src="https://drive.google.com/thumbnail?id=1wyi3zMw2PdAPkO5bx0saCQDxH5xDjOL-&sz=w1000" alt="Vaitheeswaran G - Professional Profile">
+                </div>
+
+                <div class="about-text fade-in">
+                    <h3>Crafting Digital Solutions That Matter</h3>
+                    <p>
+                        I'm a dedicated <span class="highlight-text">Full Stack Developer</span> with a Computer Science engineering background and hands-on experience in both frontend and backend technologies.
+                    </p>
+                    <p>
+                        My expertise spans across Python, Django, Flask, JavaScript, and modern web frameworks. I focus on writing clean, efficient code and building applications that solve real-world problems effectively.
+                    </p>
+                    <p>
+                        With a strong foundation in software engineering principles and a passion for continuous learning, I stay updated with the latest technologies and best practices to deliver high-quality solutions.
+                    </p>
+                    <div style="margin-top: 25px;">
+                        <a href="#contact" class="btn">
+                            <i class="fas fa-handshake"></i> Let's Collaborate
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
     <!-- ===== ENHANCED EDUCATION SECTION ===== -->
     <section class="education" id="education">
@@ -1890,7 +1938,7 @@
                 <button class="filter-btn" data-filter="api">API Projects</button>
             </div>
 
-            <!-- Projects Grid -->
+            <!-- Projects Grid - ALL EQUAL SIZE -->
             <div class="projects-grid">
                 <!-- Project 1: 5G Resource Management -->
                 <div class="project-card fade-in" data-category="python fullstack">
@@ -2013,20 +2061,19 @@
                     <p>My resume provides a comprehensive overview of my skills, education, work experience, and projects. It includes detailed information about my technical expertise, academic background, and professional achievements.</p>
                     
                     <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 40px;">
-                      <!-- PDF Resume -->
+                        <!-- PDF Resume -->
                         <a href="https://drive.google.com/uc?export=download&id=13G9hlc-gG6cAkb6PQfkO1LbL5I3rjgsZ" download class="btn btn-resume">
                             <i class="fas fa-file-pdf"></i> Download PDF Resume
                         </a>
-                        <!-- DOCX Resume (Replace the ID if you have a different file) -->
-                       <a href="https://docs.google.com/document/d/1GIiVpdVkByUVC1bV4uxQL8cAcC8XNtlE/export?format=docx" download="Vaitheeswaran_Resume.docx" class="btn btn-outline">
-                          <i class="fas fa-file-word"></i> Download DOCX Resume
-                       </a>
+                        <!-- DOCX Resume -->
+                        <a href="https://docs.google.com/document/d/1GIiVpdVkByUVC1bV4uxQL8cAcC8XNtlE/export?format=docx" download="Vaitheeswaran_Resume.docx" class="btn btn-outline">
+                            <i class="fas fa-file-word"></i> Download DOCX Resume
+                        </a>
                         <a href="#contact" class="btn">
                             <i class="fas fa-print"></i> Request Printed Copy
                         </a>
                     </div>
                 </div>
-                
             </div>
         </div>
     </section>
@@ -2087,7 +2134,7 @@
         </div>
     </div>
 
-    <!-- ===== CONTACT SECTION ===== -->
+    <!-- ===== CONTACT SECTION WITH FORM VALIDATION ===== -->
     <section id="contact">
         <div class="container">
             <div class="section-header">
@@ -2096,7 +2143,6 @@
             </div>
 
             <div class="contact-container">
-
                 <!-- CONTACT INFO -->
                 <div class="contact-info fade-in">
                     <h3>Contact Information</h3>
@@ -2106,7 +2152,6 @@
                     </p>
 
                     <div class="contact-details">
-
                         <!-- EMAIL -->
                         <a href="mailto:vaitheeswara04@gmail.com" class="contact-item">
                             <div class="contact-icon">
@@ -2152,55 +2197,59 @@
                                 <p>Download my resume</p>
                             </div>
                         </a>
-
                     </div>
                 </div>
 
-
-                <!-- CONTACT FORM - UPDATED FOR FORMSPREE ===== -->
+                <!-- CONTACT FORM WITH VALIDATION -->
                 <form class="contact-form glass-card fade-in"
                     action="https://formspree.io/f/mzznnwqj"
                     method="POST"
                     id="contactForm">
-
+                    
                     <h3 style="margin-bottom: 20px; color: white;">Send a Message</h3>
 
                     <!-- Name -->
-                    <input type="text" name="name" placeholder="Your Full Name" required>
+                    <div class="form-group">
+                        <input type="text" name="name" id="name" placeholder="Your Full Name" required>
+                        <small>Name is required</small>
+                    </div>
 
                     <!-- Email -->
-                    <input type="email" name="email" placeholder="Your Email Address" required>
+                    <div class="form-group">
+                        <input type="email" name="email" id="email" placeholder="Your Email Address" required>
+                        <small>Valid email is required</small>
+                    </div>
 
                     <!-- Subject -->
-                    <input type="text" name="_subject" placeholder="Subject / Project Title">
+                    <div class="form-group">
+                        <input type="text" name="_subject" id="subject" placeholder="Subject / Project Title">
+                    </div>
 
                     <!-- Message -->
-                    <textarea name="message" rows="5"
-                            placeholder="Tell me about your project, timeline, and requirements..."
-                            required></textarea>
+                    <div class="form-group">
+                        <textarea name="message" id="message" rows="5"
+                                placeholder="Tell me about your project, timeline, and requirements..."
+                                required></textarea>
+                        <small>Message is required</small>
+                    </div>
 
                     <!-- Anti-spam honeypot -->
                     <input type="text" name="_honey" style="display:none">
 
-                    <!-- Disable captcha (optional) -->
+                    <!-- Disable captcha -->
                     <input type="hidden" name="_captcha" value="false">
 
-                    <!-- Custom thank you page (optional) -->
-                    <!-- <input type="hidden" name="_next" value="https://yourwebsite.com/thank-you.html"> -->
-
-                    <button type="submit" class="btn" style="width:100%; justify-content:center;">
+                    <button type="submit" class="btn" style="width:100%; justify-content:center;" id="submitBtn">
                         <i class="fas fa-paper-plane"></i> Send Message
                     </button>
                 </form>
-
             </div>
         </div>
     </section>
 
-    <!-- ===== FOOTER ===== -->
+    <!-- ===== FOOTER - PROFESSIONAL SOCIAL LINKS ONLY ===== -->
     <footer>
         <div class="container">
-
             <!-- Footer Main Content -->
             <div class="footer-content">
                 <div>
@@ -2212,7 +2261,6 @@
                     </p>
 
                     <div class="social-links">
-
                         <!-- LinkedIn -->
                         <a href="https://www.linkedin.com/in/vaitheeswarancse" title="LinkedIn" target="_blank">
                             <i class="fab fa-linkedin-in"></i>
@@ -2221,20 +2269,6 @@
                         <!-- GitHub -->
                         <a href="https://github.com/vaitheeswarancse" title="GitHub" target="_blank">
                             <i class="fab fa-github"></i>
-                        </a>
-
-                        <!-- X (Twitter) -->
-                        <a href="https://x.com/vaitheeswara04" title="X (Twitter)" target="_blank">
-                            <i class="fab">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                                    <path d="M18.244 2H21.7l-7.55 8.63L22.5 22h-6.6l-5.17-6.77L4.8 22H1.34l8.1-9.26L1.5 2h6.7l4.67 6.16L18.24 2zm-1.16 18h1.92L7.7 4h-2L17.08 20z"/>
-                                </svg>
-                            </i>
-                        </a>
-
-                        <!-- Instagram -->
-                        <a href="https://www.instagram.com/mudunja__kandupidi?igsh=MTQ5eWlrYXJlaXhhZw==" title="Instagram" target="_blank">
-                            <i class="fab fa-instagram"></i>
                         </a>
 
                         <!-- HackerRank -->
@@ -2250,7 +2284,6 @@
                                 style="width:22px; height:22px; filter:invert(1);"
                             >
                         </a>
-
                     </div>
                 </div>
             </div>
@@ -2262,7 +2295,6 @@
                     vaitheeswara04@gmail.com | +91 93429 17438
                 </p>
             </div>
-
         </div>
     </footer>
 
@@ -2331,6 +2363,97 @@
         const closeModalBtn = document.getElementById('closeModal');
         const viewProjectButtons = document.querySelectorAll('.view-project');
         const contactForm = document.getElementById('contactForm');
+
+        // ===== FORM VALIDATION =====
+        const setupFormValidation = () => {
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Email validation regex
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Validation functions
+            const validateName = () => {
+                const value = nameInput.value.trim();
+                const formGroup = nameInput.closest('.form-group');
+                
+                if (value === '') {
+                    formGroup.classList.add('error');
+                    formGroup.classList.remove('success');
+                    return false;
+                } else {
+                    formGroup.classList.remove('error');
+                    formGroup.classList.add('success');
+                    return true;
+                }
+            };
+
+            const validateEmail = () => {
+                const value = emailInput.value.trim();
+                const formGroup = emailInput.closest('.form-group');
+                
+                if (value === '' || !emailRegex.test(value)) {
+                    formGroup.classList.add('error');
+                    formGroup.classList.remove('success');
+                    return false;
+                } else {
+                    formGroup.classList.remove('error');
+                    formGroup.classList.add('success');
+                    return true;
+                }
+            };
+
+            const validateMessage = () => {
+                const value = messageInput.value.trim();
+                const formGroup = messageInput.closest('.form-group');
+                
+                if (value === '') {
+                    formGroup.classList.add('error');
+                    formGroup.classList.remove('success');
+                    return false;
+                } else {
+                    formGroup.classList.remove('error');
+                    formGroup.classList.add('success');
+                    return true;
+                }
+            };
+
+            // Real-time validation
+            nameInput.addEventListener('input', validateName);
+            emailInput.addEventListener('input', validateEmail);
+            messageInput.addEventListener('input', validateMessage);
+
+            // Form submission validation
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const isNameValid = validateName();
+                const isEmailValid = validateEmail();
+                const isMessageValid = validateMessage();
+                
+                if (isNameValid && isEmailValid && isMessageValid) {
+                    // Show loading state
+                    const originalContent = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                    submitBtn.disabled = true;
+                    
+                    // Submit form after validation
+                    setTimeout(() => {
+                        contactForm.submit();
+                    }, 1000);
+                    
+                    // Restore button after 3 seconds if form doesn't submit
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalContent;
+                        submitBtn.disabled = false;
+                    }, 3000);
+                } else {
+                    showNotification('Please fill all required fields correctly', 'error');
+                }
+            });
+        };
 
         // ===== HEADER SCROLL EFFECT =====
         window.addEventListener('scroll', () => {
@@ -2433,24 +2556,6 @@
             if (e.key === 'Escape' && modalOverlay.classList.contains('show')) {
                 closeModal();
             }
-        });
-
-        // ===== FORMSPREE FORM ENHANCEMENT =====
-        // This adds a nicer user experience while letting Formspree handle the actual submission
-        contactForm.addEventListener('submit', function(e) {
-            // Don't prevent default - let the form submit to Formspree
-            // We'll just show a loading state for better UX
-            
-            const submitBtn = this.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerHTML;
-            
-            // Show loading state
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-            submitBtn.disabled = true;
-            
-            // Store the button state to restore after form submission
-            // The page will redirect to Formspree's confirmation page, 
-            // but this provides immediate feedback
         });
 
         // ===== NOTIFICATION FUNCTION =====
@@ -2558,6 +2663,9 @@
 
         // ===== INITIALIZATION =====
         window.addEventListener('DOMContentLoaded', () => {
+            // Initialize form validation
+            setupFormValidation();
+            
             // Initialize animations for elements in view
             document.querySelectorAll('.fade-in').forEach(el => {
                 if (el.getBoundingClientRect().top < window.innerHeight) {
