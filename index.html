@@ -614,7 +614,7 @@
             border-radius: 4px;
         }
 
-        /* ===== EDUCATION SECTION ===== */
+        /* ===== EDUCATION SECTION - FIXED FOR EQUAL CONTENT ===== */
         .education {
             background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
             position: relative;
@@ -641,8 +641,7 @@
         }
 
         .education-item {
-            position: relative;
-            height: 100%;
+            display: flex;
         }
 
         .education-content {
@@ -668,6 +667,15 @@
             margin-bottom: 8px;
             color: white;
             line-height: 1.3;
+        }
+
+        .education-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            grid-auto-rows: 1fr; /* This will make all rows the same height */
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .education-period {
@@ -1729,7 +1737,7 @@
         </div>
     </section>
 
-    <!-- ===== ENHANCED EDUCATION SECTION ===== -->
+    <!-- ===== ENHANCED EDUCATION SECTION - FIXED CONTENT ===== -->
     <section class="education" id="education">
         <div class="container">
             <div class="section-header">
@@ -1755,7 +1763,7 @@
                     </div>
                 </div>
                 
-                <!-- Education Item 2 -->
+                <!-- Education Item 2 - UPDATED CONTENT -->
                 <div class="education-item fade-in">
                     <div class="education-content glass-card">
                         <div class="education-icon">
@@ -1763,12 +1771,12 @@
                         </div>
                         <div class="education-header">
                             <div>
-                                <h4>State Board of Tamilnadu</h4>
-                                <p class="institution">Syed Ammal Hr Sec School, Ramanathapuram</p>
+                                <h4>State Board of Tamil Nadu</h4>
+                                <p class="institution">Syed Ammal Higher Secondary School, Ramanathapuram</p>
                             </div>
                             <span class="education-period">2015 - 2021</span>
                         </div>
-                        <p>Completed Bio-Maths schooling (Tamil Medium) at Syed Ammal Higher Secondary School, Ramanathapuram, and served as Class Representative in Classes 11 and 12. Developed leadership, communication, and teamwork skills with a strong academic foundation. 10th: 83% | 12th: 87%</p>
+                        <p>Completed Bio-Mathematics (Tamil Medium) at Syed Ammal Higher Secondary School, Ramanathapuram. Served as Class Representative in both Classes 11 and 12, developing leadership, communication, and teamwork skills. Established a strong academic foundation with emphasis on Mathematics and Science principles. 10th Standard: 83% | 12th Standard: 87%</p>
                     </div>
                 </div>
                 
@@ -2134,7 +2142,7 @@
         </div>
     </div>
 
-    <!-- ===== CONTACT SECTION WITH FORM VALIDATION ===== -->
+    <!-- ===== CONTACT SECTION WITH ENHANCED FORM VALIDATION ===== -->
     <section id="contact">
         <div class="container">
             <div class="section-header">
@@ -2200,7 +2208,7 @@
                     </div>
                 </div>
 
-                <!-- CONTACT FORM WITH VALIDATION -->
+                <!-- CONTACT FORM WITH ENHANCED VALIDATION -->
                 <form class="contact-form glass-card fade-in"
                     action="https://formspree.io/f/mzznnwqj"
                     method="POST"
@@ -2208,29 +2216,37 @@
                     
                     <h3 style="margin-bottom: 20px; color: white;">Send a Message</h3>
 
-                    <!-- Name -->
+                    <!-- Name - Minimum 3 characters -->
                     <div class="form-group">
-                        <input type="text" name="name" id="name" placeholder="Your Full Name" required>
-                        <small>Name is required</small>
+                        <input type="text" name="name" id="name" placeholder="Your Full Name" 
+                               minlength="3" maxlength="50" required>
+                        <small id="nameError">Name must be at least 3 characters</small>
                     </div>
 
                     <!-- Email -->
                     <div class="form-group">
                         <input type="email" name="email" id="email" placeholder="Your Email Address" required>
-                        <small>Valid email is required</small>
+                        <small id="emailError">Valid email is required</small>
                     </div>
 
-                    <!-- Subject -->
+                    <!-- Subject - Optional but validated if provided -->
                     <div class="form-group">
-                        <input type="text" name="_subject" id="subject" placeholder="Subject / Project Title">
+                        <input type="text" name="_subject" id="subject" placeholder="Subject / Project Title (Optional)"
+                               minlength="5" maxlength="100">
+                        <small id="subjectError">Subject must be at least 5 characters if provided</small>
                     </div>
 
-                    <!-- Message -->
+                    <!-- Message - Minimum 10 characters, maximum 1000 -->
                     <div class="form-group">
                         <textarea name="message" id="message" rows="5"
                                 placeholder="Tell me about your project, timeline, and requirements..."
-                                required></textarea>
-                        <small>Message is required</small>
+                                minlength="10" maxlength="1000" required></textarea>
+                        <small id="messageError">Message must be 10-1000 characters</small>
+                    </div>
+
+                    <!-- Character counter for message -->
+                    <div style="text-align: right; margin-bottom: 15px;">
+                        <span id="charCount" style="color: var(--gray); font-size: 0.9rem;">0/1000 characters</span>
                     </div>
 
                     <!-- Anti-spam honeypot -->
@@ -2253,7 +2269,7 @@
             <!-- Footer Main Content -->
             <div class="footer-content">
                 <div>
-                    <div class="footer-logo">Vaitheeswaran</div>
+                    <div class="footer-logo">Vaitheeswaran G</div>
 
                     <p>
                         Full Stack Developer passionate about creating exceptional digital
@@ -2290,7 +2306,7 @@
 
             <!-- Footer Bottom -->
             <div class="footer-bottom">
-                <p>&copy; 2024 Vaitheeswaran. All rights reserved.</p>
+                <p>&copy; 2025 Vaitheeswaran G. All rights reserved.</p>
                 <p style="margin-top: 10px; font-size: 0.9rem; color: rgba(148, 163, 184, 0.7);">
                     vaitheeswara04@gmail.com | +91 93429 17438
                 </p>
@@ -2364,22 +2380,38 @@
         const viewProjectButtons = document.querySelectorAll('.view-project');
         const contactForm = document.getElementById('contactForm');
 
-        // ===== FORM VALIDATION =====
+        // ===== ENHANCED FORM VALIDATION =====
         const setupFormValidation = () => {
             const nameInput = document.getElementById('name');
             const emailInput = document.getElementById('email');
+            const subjectInput = document.getElementById('subject');
             const messageInput = document.getElementById('message');
             const submitBtn = document.getElementById('submitBtn');
+            const charCount = document.getElementById('charCount');
 
             // Email validation regex
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // Update character counter
+            messageInput.addEventListener('input', () => {
+                const length = messageInput.value.length;
+                charCount.textContent = `${length}/1000 characters`;
+                
+                if (length > 1000) {
+                    charCount.style.color = '#ef4444';
+                } else if (length >= 10) {
+                    charCount.style.color = '#10b981';
+                } else {
+                    charCount.style.color = 'var(--gray)';
+                }
+            });
 
             // Validation functions
             const validateName = () => {
                 const value = nameInput.value.trim();
                 const formGroup = nameInput.closest('.form-group');
                 
-                if (value === '') {
+                if (value === '' || value.length < 3) {
                     formGroup.classList.add('error');
                     formGroup.classList.remove('success');
                     return false;
@@ -2405,11 +2437,30 @@
                 }
             };
 
+            const validateSubject = () => {
+                const value = subjectInput.value.trim();
+                const formGroup = subjectInput.closest('.form-group');
+                
+                // Subject is optional, but if provided, must be at least 5 characters
+                if (value !== '' && value.length < 5) {
+                    formGroup.classList.add('error');
+                    formGroup.classList.remove('success');
+                    return false;
+                } else {
+                    formGroup.classList.remove('error');
+                    // Only add success class if there is input (optional field)
+                    if (value !== '') {
+                        formGroup.classList.add('success');
+                    }
+                    return true;
+                }
+            };
+
             const validateMessage = () => {
                 const value = messageInput.value.trim();
                 const formGroup = messageInput.closest('.form-group');
                 
-                if (value === '') {
+                if (value === '' || value.length < 10 || value.length > 1000) {
                     formGroup.classList.add('error');
                     formGroup.classList.remove('success');
                     return false;
@@ -2423,6 +2474,7 @@
             // Real-time validation
             nameInput.addEventListener('input', validateName);
             emailInput.addEventListener('input', validateEmail);
+            subjectInput.addEventListener('input', validateSubject);
             messageInput.addEventListener('input', validateMessage);
 
             // Form submission validation
@@ -2431,9 +2483,10 @@
                 
                 const isNameValid = validateName();
                 const isEmailValid = validateEmail();
+                const isSubjectValid = validateSubject();
                 const isMessageValid = validateMessage();
                 
-                if (isNameValid && isEmailValid && isMessageValid) {
+                if (isNameValid && isEmailValid && isSubjectValid && isMessageValid) {
                     // Show loading state
                     const originalContent = submitBtn.innerHTML;
                     submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
@@ -2665,6 +2718,11 @@
         window.addEventListener('DOMContentLoaded', () => {
             // Initialize form validation
             setupFormValidation();
+            
+            // Initialize character counter
+            const messageInput = document.getElementById('message');
+            const charCount = document.getElementById('charCount');
+            charCount.textContent = `${messageInput.value.length}/1000 characters`;
             
             // Initialize animations for elements in view
             document.querySelectorAll('.fade-in').forEach(el => {
